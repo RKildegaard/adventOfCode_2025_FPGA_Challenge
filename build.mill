@@ -1,0 +1,29 @@
+package build
+
+// Test doesnt work right now....
+
+import mill._
+import mill.scalalib._
+
+object adventOfCode extends SbtModule {
+
+  def scalaVersion  = "2.13.16"
+  def chiselVersion = "7.0.0"
+
+  def mvnDeps = Seq(
+    mvn"org.chipsalliance::chisel:$chiselVersion",
+    mvn"org.scalatest::scalatest:3.2.19"
+  )
+
+  def scalacOptions = Seq(
+    "-language:reflectiveCalls",
+    "-deprecation",
+    "-feature",
+    "-Xcheckinit",
+    "-Ymacro-annotations"
+  )
+
+  def scalacPluginMvnDeps = Seq(
+    mvn"org.chipsalliance:::chisel-plugin:$chiselVersion"
+  )
+}
